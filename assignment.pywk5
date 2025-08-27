@@ -1,0 +1,73 @@
+# Assignment 1: Design Your Own Class! 🏗️
+
+class Smartphone:
+    def __init__(self, brand, model, storage, battery):
+        self.brand = brand
+        self.model = model
+        self.storage = storage
+        self.__battery = battery   # private attribute (encapsulation)
+
+    def charge(self, amount):
+        """Charge the phone battery"""
+        self.__battery = min(100, self.__battery + amount)
+        print(f"{self.model} charged. Battery: {self.__battery}%")
+
+    def use(self, hours):
+        """Simulate phone usage"""
+        drain = hours * 10
+        self.__battery = max(0, self.__battery - drain)
+        print(f"{self.model} used for {hours} hours. Battery: {self.__battery}%")
+
+    def get_battery(self):
+        """Getter for private battery attribute"""
+        return self.__battery
+
+
+# Inheritance Example
+class GamingSmartphone(Smartphone):
+    def __init__(self, brand, model, storage, battery, gpu):
+        super().__init__(brand, model, storage, battery)
+        self.gpu = gpu
+
+    def play_game(self, game):
+        print(f"Playing {game} on {self.model} with {self.gpu} GPU 🎮")
+        self.use(2)  # gaming drains more battery
+
+
+# Creating objects
+phone1 = Smartphone("Samsung", "Galaxy S23", "256GB", 80)
+phone2 = GamingSmartphone("Asus", "ROG Phone 7", "512GB", 90, "Adreno 740")
+
+phone1.charge(15)
+phone2.play_game("Call of Duty")
+print(f"{phone2.model} Battery left: {phone2.get_battery()}%")
+
+
+
+# Activity 2: Polymorphism Challenge 🎭
+
+class Vehicle:
+    def move(self):
+        pass  # abstract behavior
+
+
+class Car(Vehicle):
+    def move(self):
+        print("Driving 🚗")
+
+
+class Plane(Vehicle):
+    def move(self):
+        print("Flying ✈️")
+
+
+class Boat(Vehicle):
+    def move(self):
+        print("Sailing 🚤")
+
+
+# Polymorphism in action
+vehicles = [Car(), Plane(), Boat()]
+
+for v in vehicles:
+    v.move()
